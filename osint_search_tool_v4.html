@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Enhanced OSINT Search Tool</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f7fb;
+    font-family: Inter, Arial, sans-serif;
+    color: #111827;
+    padding: 30px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    color: #6b7280;
+    margin-bottom: 30px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #6b7280;
+    margin: 22px 0 12px;
+  }
+
+  .grid-2,
+  .grid-3 {
+    display: grid;
+    gap: 14px;
+  }
+
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label {
+    font-size: 13px;
+    color: #374151;
+  }
+
+  .field input {
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid #d1d5db;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .field input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+  }
+
+  .btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    background: #111827;
+    color: white;
+    border-radius: 12px;
+    margin-top: 24px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .btn:hover {
+    opacity: 0.92;
+  }
+
+  .results {
+    margin-top: 36px;
+  }
+
+  .category {
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .category-header {
+    background: #f9fafb;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .category-title {
+    font-weight: 600;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  .row:last-child {
+    border-bottom: none;
+  }
+
+  .row-left {
+    flex: 1;
+  }
+
+  .label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .sub {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 3px;
+    word-break: break-word;
+  }
+
+  .open-btn {
+    text-decoration: none;
+    background: #2563eb;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .open-btn:hover {
+    opacity: 0.9;
+  }
+
+  .warning {
+    margin-top: 24px;
+    padding: 16px;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media(max-width: 768px){
+    .grid-2,
+    .grid-3 {
+      grid-template-columns: 1fr;
+    }
+
+    body {
+      padding: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1><i class="ti ti-search"></i> Enhanced OSINT Search Tool</h1>
+  <div class="subtitle">
+    KYC / EDD / Compliance investigation search generator.
+  </div>
+
+  <div class="section-title">Identity</div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label>First name</label>
+      <input id="fname" placeholder="John">
+    </div>
+
+    <div class="field">
+      <label>Last name</label>
+      <input id="lname" placeholder="Smith">
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:14px;">
+    <div class="field">
+      <label>Date of birth</label>
+      <input id="dob" type="date">
+    </div>
+
+    <div class="field">
+      <label>Location</label>
+      <input id="location" placeholder="Manchester">
+    </div>
+  </div>
+
+  <div class="section-title">Professional & Contact</div>
+
+  <div class="grid-3">
+    <div class="field">
+      <label>Occupation</label>
+      <input id="occupation" placeholder="Accountant">
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input id="email" placeholder="john@example.com">
+    </div>
+
+    <div class="field">
+      <label>Phone</label>
+      <input id="phone" placeholder="+44...">
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:14px;">
+    <label>Address</label>
+    <input id="address" placeholder="12 High Street">
+  </div>
+
+  <button class="btn" onclick="runSearch()">
+    <i class="ti ti-radar"></i>
+    Generate Search Links
+  </button>
+
+  <div class="results" id="results"></div>
+</div>
+
+<script>
+function enc(v){
+  return encodeURIComponent(v || '');
+}
+
+function booleanQuery(name, location, occupation){
+  const loc = location ? ` AND "${location}"` : '';
+  const occ = occupation ? ` AND "${occupation}"` : '';
+
+  return `"${name}"${loc}${occ} AND ("PEP" OR "Sanctions" OR "Fraud" OR "Money Laundering" OR "Corruption" OR "Bribery" OR "Arrest" OR "Criminal")`;
+}
+
+function makeCategory(title, icon, links){
+  if(!links.length) return '';
+
+  return `
+    <div class="category">
+      <div class="category-header">
+        <i class="ti ${icon}"></i>
+        <div class="category-title">${title}</div>
+      </div>
+
+      ${links.map(link => `
+        <div class="row">
+          <div class="row-left">
+            <div class="label">${link.label}</div>
+            <div class="sub">${link.sub}</div>
+          </div>
+
+          <a class="open-btn" target="_blank" href="${link.url}">
+            Open
+          </a>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function runSearch(){
+  const fn = document.getElementById('fname').value.trim();
+  const ln = document.getElementById('lname').value.trim();
+
+  if(!fn || !ln){
+    alert('Please enter first and last name');
+    return;
+  }
+
+  const full = `${fn} ${ln}`;
+  const location = document.getElementById('location').value.trim();
+  const occupation = document.getElementById('occupation').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const address = document.getElementById('address').value.trim();
+
+  const boolQ = booleanQuery(full, location);
+
+  let html = '';
+
+  html += makeCategory('Social & Professional Searches', 'ti-users', [
+    {
+      label: 'LinkedIn Search',
+      sub: `${full} ${occupation}`,
+      url: `https://www.linkedin.com/search/results/people/?keywords=${enc(full + ' ' + occupation)}`
+    },
+    {
+      label: 'Google — Name + Occupation',
+      sub: `${full} ${occupation}`,
+      url: `https://www.google.com/search?q=${enc('"'+full+'" "'+occupation+'"')}`
+    },
+    {
+      label: 'Google — Name + Occupation + Location',
+      sub: `${full} ${occupation} ${location}`,
+      url: `https://www.google.com/search?q=${enc('"'+full+'" "'+occupation+'" "'+location+'"')}`
+    }
+  ]);
+
+  html += makeCategory('PEP & Adverse Media', 'ti-shield-exclamation', [
+    {
+      label: 'Google Boolean Search',
+      sub: boolQ,
+      url: `https://www.google.com/search?q=${enc(boolQ)}`
+    },
+    {
+      label: 'OpenSanctions',
+      sub: full,
+      url: `https://www.opensanctions.org/search/?q=${enc(full)}`
+    }
+  ]);
+
+  html += makeCategory('Companies & Business', 'ti-building-community', [
+    {
+      label: 'Companies House Officer Search',
+      sub: full,
+      url: `https://find-and-update.company-information.service.gov.uk/search/officers?q=${enc(full)}`
+    }
+  ]);
+
+  if(email){
+    html += makeCategory('Email Intelligence', 'ti-mail', [
+      {
+        label: 'Google Email Search',
+        sub: email,
+        url: `https://www.google.com/search?q=${enc('"'+email+'"')}`
+      },
+      {
+        label: 'Have I Been Pwned',
+        sub: email,
+        url: `https://haveibeenpwned.com/account/${enc(email)}`
+      }
+    ]);
+  }
+
+  if(phone){
+    html += makeCategory('Phone Intelligence', 'ti-phone', [
+      {
+        label: 'Google Phone Search',
+        sub: phone,
+        url: `https://www.google.com/search?q=${enc('"'+phone+'"')}`
+      }
+    ]);
+  }
+
+  if(address){
+    html += makeCategory('Address Intelligence', 'ti-map-pin', [
+      {
+        label: 'Google Name + Address',
+        sub: `${full} ${address}`,
+        url: `https://www.google.com/search?q=${enc('"'+full+'" "'+address+'"')}`
+      }
+    ]);
+  }
+
+  html += `
+    <div class="warning">
+      <strong>Important:</strong> This tool generates external search links only. Verify all findings manually and ensure all investigations comply with GDPR, privacy laws, and internal compliance procedures.
+    </div>
+  `;
+
+  document.getElementById('results').innerHTML = html;
+}
+</script>
+
+</body>
+</html>
